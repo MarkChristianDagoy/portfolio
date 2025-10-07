@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Christian Dagoy - IT Professional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            padding: 30px 80px;
+            background: white;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #333;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 100px 80px;
+            background: #e8e8e8;
+            min-height: 600px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .hero .location {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: right;
+        }
+
+        .hero-image img {
+            max-width: 500px;
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 2px solid #333;
+            background: transparent;
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #333;
+            color: white;
+        }
+
+        .about-section {
+            display: flex;
+            padding: 80px;
+            gap: 60px;
+            align-items: center;
+            background: #f9f9f9;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .about-content h3 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .about-content p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-item::before {
+            content: "✓";
+            color: #6b9bd1;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .timeline {
+            padding: 80px;
+            background: white;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .timeline-item {
+            text-align: left;
+        }
+
+        .timeline-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-year {
+            font-size: 48px;
+            font-weight: 700;
+            color: #6b9bd1;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-item p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .social-section {
+            padding: 80px;
+            background: #f9f9f9;
+            text-align: center;
+        }
+
+        .social-section h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .social-section p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .social-links-large {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .social-links-large a {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 2px solid #6b9bd1;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #6b9bd1;
+            transition: all 0.3s;
+        }
+
+        .social-links-large a:hover {
+            background: #6b9bd1;
+            color: white;
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 56px;
+            }
+
+            .about-section {
+                flex-direction: column;
+            }
+
+            .timeline-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .hero, .about-section, .timeline, .social-section {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .timeline-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#socials">Socials</a></li>
+            <li><a href="#contact">Contact Me</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hello, I'm Mark!</h1>
+            <p>BSIS & Technology Enthusiast</p>
+            <p class="location">📍 San Vicente, Bulan, Sorsogon | 21 years old</p>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+        <div class="hero-image">
+            <img src="c:\Users\adminlotus\Downloads\c8abf5eb-6b9a-4449-8a62-8dac506d9602.jpg" alt="Mark Christian Dagoy">
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=700&fit=crop" alt="Technology">
+        </div>
+        <div class="about-content">
+            <h2>A Few Words About Me</h2>
+            <h3>Innovation through Information Systems</h3>
+            <p>I'm Mark Christian Dagoy, a 21-year-old BSIS graduate from San Vicente, Bulan, Sorsogon. I specialize in information systems.</p>
+            <p><strong>I'm good at:</strong></p>
+            <div class="skills">
+                <div class="skill-item">Excel Basic</div>
+                <div class="skill-item">Basic Python</div>
+                <div class="skill-item">OutSystem</div>
+                <div class="skill-item">System Analysis</div>
+                <div class="skill-item">Programming</div>
+            </div>
+            <p>I'm passionate about leveraging technology to solve real-world problems. My expertise includes Excel for data management, Python programming for automation, and OutSystems for application development.</p>
+        </div>
+    </section>
+
+    <section class="timeline">
+        <div class="timeline-grid">
+            <div class="timeline-item">
+                <div class="timeline-label">01</div>
+                <div class="timeline-year">202O</div>
+                <p>Understanding the Self 2</p>
+                <p>Practical Research 2</p>
+                <p>Mathematics and the Modern World</p>
+                <p>MAPEH</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-label">02</div>
+                <div class="timeline-year">2023</div>
+                <p>Data Structure and Algorithym</p>
+                <p>IT Infrastructure and Network Technologies</p>
+                <p>Organization and Management Concept</p>
+                <p>Ethics</p>
+            
+                
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-label">03</div>
+                <div class="timeline-year">2024</div>
+                <p>Information Management</p>
+                <p>Enterprise Architecture</p>
+                <p>Business Process Management</p>
+                <p>Quantitative Method</p>
+                <p>Business Intelligence</p>
+                <p>Professional Track 1 Service Management</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-label">04</div>
+                <div class="timeline-year">2025-2026</div>
+                <p>Application Development and Emerging Technologies </p>
+                <p>Capstone 2</p>
+                <p>Strategy Management and Acquisition</p>
+                <p>Project Management 2</p> 
+                <p>IS Professional Track 4 (IT Security and Risk Management).</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="social-section" id="socials">
+        <h2>Connect with Me</h2>
+        <p>Follow me on my social media platforms and let’s connect!</p>
+        <div class="social-links-large">
+            <a href="https://facebook.com/" target="k.klydqrl0">Facebook</a>
+            <a href="https://twitter.com/" target="@phrameia">Twitter</a>
+            <a href="https://instagram.com/" target="oikawa.ksks">Instagram</a>
+            <a href="https://linkedin.com/" target="https://www.linkedin.com/in/dagoy-mark-christian-m-6bb2142a4">LinkedIn</a>
+            <a href="https://github.com/" target="leywinn195">GitHub</a>
+        </div>
+    </section>
+</body>
+</html>
+ 
